@@ -141,6 +141,17 @@ export interface MyToggleElement extends MyTextBlockElement {
   type: typeof KEYS.toggle;
 }
 
+export interface MyFloatingInputElement extends MyBlockElement {
+  type: 'floatingInput';
+  label?: string;
+  placeholder?: string;
+  value?: string;
+  inputType?: string;
+  required?: boolean;
+  error?: string;
+  children: [EmptyText];
+}
+
 export interface RichText extends TBasicMarks, TCommentText, TFontMarks, TText {
   kbd?: boolean;
 }
@@ -148,6 +159,7 @@ export interface RichText extends TBasicMarks, TCommentText, TFontMarks, TText {
 export type MyValue = (
   | MyBlockquoteElement
   | MyCodeBlockElement
+  | MyFloatingInputElement
   | MyH1Element
   | MyH2Element
   | MyH3Element

@@ -10,6 +10,7 @@ import {
   ChevronRightIcon,
   Code2,
   Columns3Icon,
+  FormInputIcon,
   Heading1Icon,
   Heading2Icon,
   Heading3Icon,
@@ -125,6 +126,12 @@ const groups: Group[] = [
         keywords: ['```'],
         label: 'Code Block',
         value: KEYS.codeBlock,
+      },
+      {
+        icon: <FormInputIcon />,
+        keywords: ['input', 'form', 'floating'],
+        label: 'Floating Input',
+        value: 'floatingInput',
       },
       {
         icon: <Table />,

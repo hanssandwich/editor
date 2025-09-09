@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useEffect } from 'react';
 
 import { Plate, usePlateEditor } from 'platejs/react';
 
@@ -8,11 +9,30 @@ import { EditorKit } from '@/components/editor/editor-kit';
 import { SettingsDialog } from '@/components/editor/settings-dialog';
 import { Editor, EditorContainer } from '@/components/ui/editor';
 
-export function PlateEditor() {
+interface PlateEditorProps {
+  initialValue?: any;
+}
+
+export function PlateEditor({ initialValue }: PlateEditorProps) {
+  // Determine which value to use
+  const editorValue = initialValue && initialValue.length > 0 ? initialValue : value;
+
+  console.log('🖊️ PlateEditor: Initializing with value:', initialValue ? `Custom value (${initialValue.length} elements)` : 'Default value');
+  console.log('🖊️ PlateEditor: Using editor value:', editorValue === value ? 'Default' : 'Custom');
+
   const editor = usePlateEditor({
     plugins: EditorKit,
-    value,
+    value: editorValue,
   });
+
+  // Log when component mounts
+  useEffect(() => {
+    console.log('🎯 PlateEditor: Component mounted with initialValue:', initialValue ? 'present' : 'null/undefined');
+    if (initialValue) {
+      console.log('📋 PlateEditor: Template loaded with', initialValue.length, 'elements');
+      console.log('📋 First element:', initialValue[0]);
+    }
+  }, [initialValue]);
 
   return (
     <Plate editor={editor}>
